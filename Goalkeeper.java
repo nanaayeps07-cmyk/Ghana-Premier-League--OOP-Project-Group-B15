@@ -1,48 +1,46 @@
 public class Goalkeeper extends Player {
     private int noOfSaves;
     private int cleanSheets;
-    
-    
+
     public Goalkeeper() {
     }
 
-
-    public Goalkeeper(String[] teams, String leagueName, int currentSeason, String name, int age, double height,
-            String nationality, int jerseyNo, int noOfSaves, int cleanSheets) {
-        super(teams, leagueName, currentSeason, name, age, height, nationality, jerseyNo);
-        this.noOfSaves = noOfSaves;
-        this.cleanSheets = cleanSheets;
+    public Goalkeeper(String name, int age, double height, String nationality, int jerseyNo) {
+        super(name, age, height, nationality, jerseyNo);
+        this.noOfSaves = 0;
+        this.cleanSheets = 0;
     }
 
-    //Craeting the Getter and Setters
     public int getNoOfSaves() {
         return noOfSaves;
     }
 
-
     public void setNoOfSaves(int noOfSaves) {
-        this.noOfSaves = noOfSaves;
+        this.noOfSaves = checkNotNegative(noOfSaves);
     }
-
 
     public int getCleanSheets() {
         return cleanSheets;
     }
 
-
     public void setCleanSheets(int cleanSheets) {
-        this.cleanSheets = cleanSheets;
+        this.cleanSheets = checkNotNegative(cleanSheets);
     }
-    
-    //Other Methods
-    public void saves() { 
-        
+    // each save or clean sheet adds 1
+    public void saves() {
+        noOfSaves++;
     }
 
+    public void keepCleanSheet() {
+        cleanSheets++;
+    }
     @Override
-    public double calculateRating() { 
-        return 0.0; 
+    public double calculateRating() {
+        if (getMatchesPlayed() == 0) {
+            return 0.0;
+        }
+        double rating = super.calculateRating();
+        rating = rating + (noOfSaves * 0.3 + cleanSheets * 1.0) / getMatchesPlayed();
+        return keepInRange(rating);
     }
 }
-
-
