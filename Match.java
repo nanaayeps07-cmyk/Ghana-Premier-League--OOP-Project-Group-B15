@@ -1,6 +1,6 @@
 public class Match extends League {
-    private String homeTeam;
-    private String awayTeam;
+    private Team homeTeam;
+    private Team awayTeam;
     private String date;
     private int homeGoals;
     private int awayGoals;
@@ -9,7 +9,7 @@ public class Match extends League {
     public Match() {
     }
     
-    public Match(String[] teams, String leagueName, int currentSeason, String homeTeam, String awayTeam, String date,
+    public Match(String[] teams, String leagueName, int currentSeason, Team homeTeam, Team awayTeam, String date,
             int homeGoals, int awayGoals) {
         super(teams, leagueName, currentSeason);
         this.homeTeam = homeTeam;
@@ -19,21 +19,21 @@ public class Match extends League {
         this.awayGoals = awayGoals;
     }
 
-    //Craeting the Getter and Setters
+    //Creating the Getter and Setters
     
-    public String getHomeTeam() {
+    public Team getHomeTeam() {
         return homeTeam;
     }
 
-    public void setHomeTeam(String homeTeam) {
+    public void setHomeTeam(Team homeTeam) {
         this.homeTeam = homeTeam;
     }
 
-    public String getAwayTeam() {
+    public Team getAwayTeam() {
         return awayTeam;
     }
 
-    public void setAwayTeam(String awayTeam) {
+    public void setAwayTeam(Team awayTeam) {
         this.awayTeam = awayTeam;
     }
 
@@ -62,12 +62,21 @@ public class Match extends League {
     }
     //Other Methods
     public void recordScore(int homeGoals, int awayGoals) { 
+        if (homeGoals<0 || awayGoals <0){
+            throw new IllegalArgumentException("Goals cannot be negative!");
+        }
+        this.homeGoals=homeGoals;
+        this.awayGoals=awayGoals;
 
     }
 
     public Team getWinner() { 
+        if (homeGoals>awayGoals){
+            return homeTeam;
+        } else if(awayGoals>homeGoals){
+            return awayTeam;
+        } else{
         return null; 
+        }
     }
 }
-
-
