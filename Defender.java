@@ -1,43 +1,47 @@
 public class Defender extends Player {
-    private int tackles;
+    private int noOfSuccessfulTackles;
     private int cleanSheets;
-    
-    
+
     public Defender() {
     }
 
-
-    public Defender(String[] teams, String leagueName, int currentSeason, String name, int age, double height,
-            String nationality, int jerseyNo, int tackles, int cleanSheets) {
-        super(teams, leagueName, currentSeason, name, age, height, nationality, jerseyNo);
-        this.tackles = tackles;
-        this.cleanSheets = cleanSheets;
+    public Defender(String name, int age, double height, String nationality, int jerseyNo) {
+        super(name, age, height, nationality, jerseyNo);
+        this.noOfSuccessfulTackles = 0;
+        this.cleanSheets = 0;
     }
 
-    //Craeting the Getter and Setters
-
-    public int getTackles() {
-        return tackles;
+    public int getNoOfSuccessfulTackles() {
+        return noOfSuccessfulTackles;
     }
 
-
-    public void setTackles(int tackles) {
-        this.tackles = tackles;
+    public void setNoOfSuccessfulTackles(int noOfSuccessfulTackles) {
+        this.noOfSuccessfulTackles = checkNotNegative(noOfSuccessfulTackles);
     }
-
 
     public int getCleanSheets() {
         return cleanSheets;
     }
 
-
     public void setCleanSheets(int cleanSheets) {
-        this.cleanSheets = cleanSheets;
+        this.cleanSheets = checkNotNegative(cleanSheets);
     }
 
-    //Other Methods
+    public void successfulTackle() {
+        noOfSuccessfulTackles++;
+    }
+
+    public void keepCleanSheet() {
+        cleanSheets++;
+    }
+
     @Override
-    public double calculateRating() { 
-        return 0.0; 
+    public double calculateRating() {
+        if (getMatchesPlayed() == 0) {
+            return 0.0;
+        }
+        double rating = super.calculateRating();
+        rating = rating + (noOfSuccessfulTackles * 0.5 + cleanSheets * 1.0) / getMatchesPlayed();
+        return keepInRange(rating);
     }
 }
