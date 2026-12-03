@@ -5,7 +5,7 @@ public class League {
     private int currentSeason;
 
     public League(){
-        this.teams = String[0];
+        this.teams = new String[0];
         this.leagueName = "Ghana Premier League";
         this.currentSeason = 1;
 
@@ -50,35 +50,32 @@ public class League {
         for (int i = 0; i < teams.length; i++){
             newTeams[i] = teams[i];
         }
-        newTeams[teams.length] = team.getName;
+        newTeams[teams.length] = team.getTeamName();
         teams = newTeams;
 
     }
 
-    public void removeTeam(Team team) { 
-        String countBeforeRemoval = team.getTeamName();
+    public void removeTeam(Team team) {
+        String nameToRemove = team.getTeamName();
         int count = 0;
-
-        for(i=0; i< teams.length; i++){
-            if(!teams.equals(CountBeforeRemoval)){
+        for (int i = 0; i < teams.length; i++) {
+            if (!teams[i].equals(nameToRemove)) {
                 count++;
             }
         }
-
-        String teamRemoval = new String[countBeforeRemoval];
+        String[] newTeams = new String[count];
         int index = 0;
-        for(int i=0; i < teams.length; i++){
-            if(!team.equals(CountBeforeRemoval)){
-                counBeforeRemoval[index] = teams[i];
+        for (int i = 0; i < teams.length; i++) {
+            if (!teams[i].equals(nameToRemove)) {
+                newTeams[index] = teams[i];
                 index++;
             }
         }
-
-
+        teams = newTeams;
     }
 
     public int matchweek() { 
-        if(teams<2){
+        if(teams.length < 2){
             return 0;
         }
         return (teams.length -1) * 2; 

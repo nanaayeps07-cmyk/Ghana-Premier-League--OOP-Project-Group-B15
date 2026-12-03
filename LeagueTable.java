@@ -31,8 +31,8 @@ public class LeagueTable extends League{
             return;
         }
 
-        Team home = findTeam(match.getHomeTeam());
-        Team away = findTeam(match.getAwayTeam());
+        Team home = findTeam(match.getHomeTeam().getTeamName());
+        Team away = findTeam(match.getAwayTeam().getTeamName());
         if (home == null || away == null) {
             return; // team not in this table
         }

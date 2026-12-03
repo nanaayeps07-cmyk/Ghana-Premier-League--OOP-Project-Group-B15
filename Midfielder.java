@@ -4,9 +4,9 @@ public class Midfielder extends Player{
     private int interceptions;
     
 
-    public Midfielder(String[] teams, String leagueName, int currentSeason, String name, int age, double height,
+    public Midfielder(String name, int age, double height,
             String nationality, int jerseyNo, int keyPasses, int chancesCreated, int interceptions) {
-        super(teams, leagueName, currentSeason, name, age, height, nationality, jerseyNo);
+        super(name, age, height, nationality, jerseyNo);
         this.keyPasses = keyPasses;
         this.chancesCreated = chancesCreated;
         this.interceptions = interceptions;
