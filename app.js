@@ -37,17 +37,32 @@ async function send(api, formData) {
   return res.json();
 }
 
+// sends the same request several times (used for "add 3 goals")
+async function sendMany(api, formData, times) {
+  let result;
+  for (let i = 0; i < times; i++) {
+    result = await send(api, formData);
+    if (!result.ok) break;
+  }
+  return result;
+}
+
 // every <form data-api="..."> sends its fields to that part of the Java program
 document.querySelectorAll('form[data-api]').forEach(form => {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     try {
-      const result = await send(form.dataset.api, new FormData(form));
+      // only the Player Action form has a count box (it is switched off for injury)
+      const countBox = form.elements['count'];
+      const times = countBox && !countBox.disabled ? Number(countBox.value) : 1;
+      const result = await sendMany(form.dataset.api, new FormData(form), times);
+      if (result.ok && times > 1) result.message += ' (x' + times + ')';
       showMessage(result.message, result.ok);
       if (result.ok) {
         // keep the matchweek between matches, clear everything else
         const week = form.elements['week'] ? form.elements['week'].value : null;
         form.reset();
+        updateCountBox();
         if (week !== null) {
           form.elements['week'].value = week;
         }
@@ -71,6 +86,14 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 
 $('squadTeam').addEventListener('change', renderSquad);
 
+// "Toggle injury" has no number, so switch the count box off for it
+function updateCountBox() {
+  const isInjury = document.querySelector('select[name="action"]').value === 'injury';
+  $('count').disabled = isInjury;
+  $('countLabel').hidden = isInjury;
+}
+document.querySelector('select[name="action"]').addEventListener('change', updateCountBox);
+
 // ---------- drawing ----------
 function render() {
   $('subtitle').textContent = state.league + ' - Season ' + state.season + ' - '
@@ -80,6 +103,7 @@ function render() {
   renderSquad();
   renderTable();
   renderFixtures();
+  renderActions();
 }
 
 // refills the drop downs but keeps what was picked
@@ -164,6 +188,50 @@ function renderFixtures() {
     html += '</table>';
   });
   $('fixtureList').innerHTML = html;
+}
+
+// every player with their action totals, highest first
+function renderActions() {
+  const rows = [];
+  state.teams.forEach(t => t.players.forEach(p => {
+    rows.push({ team: t.name, p: p, goalContributions: p.goals + p.assists });
+  }));
+  if (rows.length === 0) {
+    $('actionList').innerHTML = '<p class="empty">No players yet.</p>';
+    return;
+  }
+  rows.sort((a, b) => b.goalContributions - a.goalContributions);
+
+  let html = '<table><tr><th>#</th><th>Player</th><th>Team</th><th>Goals</th><th>Assists</th>'
+    + '<th>Yellow</th><th>Red</th><th>goalContributions</th></tr>';
+  rows.forEach((r, i) => {
+    html += '<tr><td>' + (i + 1) + '</td><td>' + esc(r.p.name) + '</td><td>' + esc(r.team)
+      + '</td><td>' + r.p.goals + '</td><td>' + r.p.assists + '</td><td>' + r.p.yellow
+      + '</td><td>' + r.p.red + '</td><td><b>' + r.goalContributions + '</b></td></tr>';
+  });
+  $('actionList').innerHTML = html + '</table>';
+}
+
+// every player with their action totals, highest first
+function renderActions() {
+  const rows = [];
+  state.teams.forEach(t => t.players.forEach(p => {
+    rows.push({ team: t.name, p: p, goalContributions: p.goals + p.assists });
+  }));
+  if (rows.length === 0) {
+    $('actionList').innerHTML = '<p class="empty">No players yet.</p>';
+    return;
+  }
+  rows.sort((a, b) => b.goalContributions - a.goalContributions);
+
+  let html = '<table><tr><th>#</th><th>Player</th><th>Team</th><th>Goals</th><th>Assists</th>'
+    + '<th>Yellow</th><th>Red</th><th>goalContributions</th></tr>';
+  rows.forEach((r, i) => {
+    html += '<tr><td>' + (i + 1) + '</td><td>' + esc(r.p.name) + '</td><td>' + esc(r.team)
+      + '</td><td>' + r.p.goals + '</td><td>' + r.p.assists + '</td><td>' + r.p.yellow
+      + '</td><td>' + r.p.red + '</td><td><b>' + r.goalContributions + '</b></td></tr>';
+  });
+  $('actionList').innerHTML = html + '</table>';
 }
 
 loadState();
