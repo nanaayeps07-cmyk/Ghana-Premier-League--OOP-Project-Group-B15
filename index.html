@@ -26,6 +26,7 @@
     <button class="tab-btn" data-tab="matches">Matches</button>
     <button class="tab-btn" data-tab="table">League Table</button>
     <button class="tab-btn" data-tab="fixtures">Fixtures</button>
+    <button class="tab-btn" data-tab="actions">Player Actions</button>
   </nav>
 
   <main>
@@ -87,6 +88,9 @@
               <option value="injury">Toggle injury</option>
             </select>
           </label>
+          <label id="countLabel">How many?
+            <input name="count" id="count" type="number" min="1" max="100" value="1" required>
+          </label>
           <button>Apply</button>
         </form>
       </div>
@@ -128,6 +132,15 @@
       <div class="card">
         <h2>Fixtures and Results</h2>
         <div id="fixtureList"></div>
+      </div>
+    </section>
+
+    <!-- Player actions tab -->
+    <section id="actions" class="tab">
+      <div class="card">
+        <h2>Player Actions (highest to lowest)</h2>
+        <p class="tip">Goal Contributions = goals + assists</p>
+        <div id="actionList"></div>
       </div>
     </section>
 
