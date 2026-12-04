@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghana Premier League Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Ghana Premier League Manager</h1>
+    <p id="subtitle">Football League Manager</p>
+  </header>
+
+  <div id="offline" class="offline" hidden>
+    Can't reach the Java program. Run <code>java LeagueServer</code> in this folder,
+    then open <code>http://localhost:8080</code>.
+  </div>
+
+  <div id="message" class="msg">Welcome to the Ghana Premier League Manager</div>
+
+  <nav>
+    <button class="tab-btn active" data-tab="teams">Teams</button>
+    <button class="tab-btn" data-tab="players">Players</button>
+    <button class="tab-btn" data-tab="matches">Matches</button>
+    <button class="tab-btn" data-tab="table">League Table</button>
+    <button class="tab-btn" data-tab="fixtures">Fixtures</button>
+  </nav>
+
+  <main>
+
+    <!-- Teams tab -->
+    <section id="teams" class="tab active">
+      <div class="card">
+        <h2>Add Team</h2>
+        <form data-api="team">
+          <label>Team name <input name="name" required></label>
+          <label>City <input name="city"></label>
+          <label>Stadium <input name="stadium"></label>
+          <label>Manager <input name="manager"></label>
+          <button>Add Team</button>
+        </form>
+        <form data-api="seed" class="inline-form">
+          <button class="secondary">Load 12 sample teams</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Teams in the league</h2>
+        <div id="teamList"></div>
+      </div>
+    </section>
+
+    <!-- Players tab -->
+    <section id="players" class="tab">
+      <div class="card">
+        <h2>Add Player</h2>
+        <form data-api="player">
+          <label>Team <select name="team" class="team-select" required></select></label>
+          <label>Position
+            <select name="position">
+              <option>Goalkeeper</option>
+              <option>Defender</option>
+              <option>Midfielder</option>
+              <option>Striker</option>
+            </select>
+          </label>
+          <label>Name <input name="name" required></label>
+          <label>Age <input name="age" required></label>
+          <label>Height (m) <input name="height" required></label>
+          <label>Nationality <input name="nationality"></label>
+          <label>Jersey number <input name="jersey" required></label>
+          <button>Add Player</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Player Action</h2>
+        <form data-api="action">
+          <label>Player <select name="player" id="playerSelect" required></select></label>
+          <label>Action
+            <select name="action">
+              <option value="goal">Add goal</option>
+              <option value="assist">Add assist</option>
+              <option value="yellow">Yellow card</option>
+              <option value="red">Red card</option>
+              <option value="injury">Toggle injury</option>
+            </select>
+          </label>
+          <button>Apply</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Squad</h2>
+        <select id="squadTeam" class="team-select"></select>
+        <div id="squad"></div>
+      </div>
+    </section>
+
+    <!-- Matches tab -->
+    <section id="matches" class="tab">
+      <div class="card">
+        <h2>Record Match</h2>
+        <form data-api="match">
+          <label>Home team <select name="home" class="team-select" required></select></label>
+          <label>Away team <select name="away" class="team-select" required></select></label>
+          <label>Home goals <input name="homeGoals" required></label>
+          <label>Away goals <input name="awayGoals" required></label>
+          <label>Matchweek <input name="week" value="1" required></label>
+          <label>Date <input name="date" type="date"></label>
+          <button>Record Result</button>
+        </form>
+        <p class="tip">Tip: add each goal scorer first (Players tab), then record the result.</p>
+      </div>
+    </section>
+
+    <!-- League table tab -->
+    <section id="table" class="tab">
+      <div class="card">
+        <h2>League Table</h2>
+        <div id="leagueTable"></div>
+      </div>
+    </section>
+
+    <!-- Fixtures tab -->
+    <section id="fixtures" class="tab">
+      <div class="card">
+        <h2>Fixtures and Results</h2>
+        <div id="fixtureList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
